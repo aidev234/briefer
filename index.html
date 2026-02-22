@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSINT SaaS Admin Monthly Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20260220c" />
+</head>
+<body>
+  <section class="print-titlepage">
+    <div class="title-art"></div>
+    <p class="print-kicker">OSINT SaaS Platform</p>
+    <h1>Monthly Admin Summary Report</h1>
+    <p class="print-month" id="printMonth">February 2026</p>
+    <p class="print-note">Prepared for Platform Administrators</p>
+  </section>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="kicker">OSINT SaaS Platform</p>
+        <h1>Monthly Admin Summary Report</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="period-chip">
+          <span id="reportMonth">February 2026</span>
+          <small>Sample Data</small>
+        </div>
+        <div class="actions">
+          <button id="pdfExportBtn" type="button">Export PDF</button>
+          <button id="pptExportBtn" type="button">Export PowerPoint</button>
+          <button id="mapTokenBtn" type="button" class="ghost">Set Mapbox Token</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <section class="panel panel-span-4 panel-accent">
+        <div class="panel-head">
+          <h2>Key Metrics Snapshot</h2>
+          <span class="subtle">Month-over-Month Signal</span>
+        </div>
+        <div class="key-grid" id="keyMetrics"></div>
+      </section>
+
+      <section class="panel panel-span-2">
+        <div class="panel-head">
+          <h2>Alert Sources</h2>
+          <span class="subtle">Triggered This Month</span>
+        </div>
+        <div class="metric-grid" id="alertMetrics"></div>
+      </section>
+
+      <section class="panel panel-span-2">
+        <div class="panel-head">
+          <h2>Monthly Usage</h2>
+          <span class="subtle">Platform Utilization</span>
+        </div>
+        <div class="metric-grid" id="usageMetrics"></div>
+      </section>
+
+      <section class="panel panel-span-2">
+        <div class="panel-head">
+          <h2>Time Savings Estimate</h2>
+          <span class="subtle">Monthly Analyst Capacity</span>
+        </div>
+        <div class="metric-grid dense-grid" id="timeSavingsMetrics"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Status</h2>
+        <div class="status-list" id="statusMetrics"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Activity</h2>
+        <div class="status-list" id="activityMetrics"></div>
+      </section>
+
+      <section class="panel panel-span-3">
+        <div class="panel-head">
+          <h2>Incident Map</h2>
+          <span class="subtle">Sample Geolocated Incidents</span>
+        </div>
+        <div id="incidentMap" aria-label="Incident map"></div>
+        <div class="map-legend">
+          <span><i class="dot high"></i>High</span>
+          <span><i class="dot medium"></i>Medium</span>
+          <span><i class="dot low"></i>Low</span>
+        </div>
+        <p class="map-help" id="mapHelp"></p>
+      </section>
+
+      <section class="panel panel-span-2">
+        <div class="panel-head">
+          <h2>User Logins (Graph)</h2>
+          <span class="subtle">Last 30 Days</span>
+        </div>
+        <canvas id="loginsChart" width="900" height="260" aria-label="User logins chart"></canvas>
+      </section>
+
+      <section class="panel panel-span-2">
+        <div class="panel-head">
+          <h2>New Searches</h2>
+          <span class="subtle">Weekly Trend</span>
+        </div>
+        <canvas id="searchesChart" width="900" height="240" aria-label="New searches chart"></canvas>
+      </section>
+
+      <section class="panel">
+        <h2>Highest Volume Searches</h2>
+        <ul class="rank-list" id="topSearches"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Highest Volume Alerts</h2>
+        <ul class="rank-list" id="topAlerts"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <script src="./app.js?v=20260220c"></script>
+</body>
+</html>
